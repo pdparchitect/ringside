@@ -2,6 +2,7 @@
 // the ground and there is almost none.
 import * as T from "./lib/three.module.min.js";
 import { height, normal, mid, iceAt, boulders } from "./land.js";
+import { now } from "./stages.js";
 export const G = 4.0, HOLD = 5.6;
 const v = () => new T.Vector3(), UP = new T.Vector3(0, 1, 0), cl = (x, a, b) => (x < a ? a : x > b ? b : x), ss = (a, b, x) => { x = cl((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
 export function vehicle() {
@@ -24,7 +25,7 @@ export function vehicle() {
       if (g < REACH) { on++; tmp.copy(a).addScaledVector(c.up, -g); c.hit[k].copy(tmp); vp.subVectors(tmp, c.p); vp.crossVectors(c.w, vp).add(c.v); normal(tmp.x, tmp.z, n); const comp = Math.max(0, REACH - g), cv = -vp.dot(n); c.ice[k] = iceAt(tmp.x, tmp.z);
         // spring, a stiffer last third, then the rubber stop; the damper is firmer going out than in
         let N = 24 * comp + (comp > .20 ? 46 * (comp - .20) : 0) + (comp > .32 ? 190 * (comp - .32) : 0) + (cv > 0 ? Math.min(18, 3.1 * cv) : Math.max(-3.4, 4.6 * cv)); N = cl(N, 0, 30); if (comp > .325 && low[k] <= 0 && !quiet) { ev("stop", cl(cv * .22 + (comp - .32) * 4, .15, 1), k); low[k] = .25; } low[k] -= dt; bump += Math.abs(N - was[k]); if (Math.abs(N - was[k]) > 1.5 && !quiet) ev("knock", cl(Math.abs(N - was[k]) * .10, 0, 1), k); was[k] = N; c.load[k] = N; f.copy(n).multiplyScalar(N); push(tmp, f, dt);
-        const s = k < 2 ? c.steer : 0; fd.copy(c.fw).multiplyScalar(Math.cos(s)).addScaledVector(c.rt, Math.sin(s)); fd.addScaledVector(n, -fd.dot(n)).normalize(); sd.crossVectors(n, fd); const vl = vp.dot(sd), vz = vp.dot(fd), rear = k > 1, mu = (rear ? 1.12 : 1.20) * (1 - .16 * c.ice[k]);
+        const s = k < 2 ? c.steer : 0; fd.copy(c.fw).multiplyScalar(Math.cos(s)).addScaledVector(c.rt, Math.sin(s)); fd.addScaledVector(n, -fd.dot(n)).normalize(); sd.crossVectors(n, fd); const vl = vp.dot(sd), vz = vp.dot(fd), rear = k > 1, mu = (rear ? 1.12 : 1.20) * (1 - now.s.slick * c.ice[k]);
         // drive and brakes
         let fz = 0; const cut = c.shift ? .1 : 1; if (i.gas > 0) fz += i.gas * cut * (rear ? 3.7 : 1.9) * Math.max(0, 1 - vf / 43) * (1.18 - .07 * c.gear); if (i.gas < 0) fz += vf > 1 ? i.gas * (rear ? 2.2 : 3.4) : i.gas * 2.0 * Math.max(0, 1 + vf / 10); if (i.hand && rear) fz -= Math.sign(vz) * 3.2; fz -= vz * .016 + (i.gas ? 0 : cl(vz, -1, 1) * .55);
         // grip builds with the slide, peaks, then lets go a little: that is what makes a slide something you can hold

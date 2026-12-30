@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Ringside</title><link rel="stylesheet" href="style.css">
 <body class="wait"><canvas id="c"></canvas>
 <div id="lost">R puts you back on the way.</div><div id="tip">Arrows drive. Space boosts. Shift is the handbrake. C changes seat.</div>
-<div id="card"><h1></h1><p id="say"></p><p id="sub"></p><div id="set"><button id="on">Drive on</button><button id="again">Again</button><button id="fault"></button><button id="calm"></button></div></div>
-<div id="pad"></div><button id="stop">Brake</button><button id="jet">Boost</button><button id="seat">View</button>
-<script type="module" src="main.js"></script><script>document.querySelector("#card h1").textContent=document.title;document.getElementById("sub").textContent=navigator.maxTouchPoints>0?"Hold the left side to drive and steer. Headphones help.":"Press any key. Headphones help.";</script></body></html>
+<div id="card"><h1></h1><p id="say"></p><p id="sub"></p><div id="side" role="group" aria-label="Stage"><button id="s0">Day side</button><button id="s1">Night side</button></div><div id="set"><button id="on">Drive on</button><button id="again">Again</button><button id="fault"></button><button id="calm"></button></div></div>
+<div id="pad"></div><button id="stop">Brake</button><button id="jet">Boost</button><button id="seat">View</button><button id="halt">Menu</button>
+<script type="module" src="main.js"></script><script>document.querySelector("#card h1").textContent=document.title;</script></body></html>
