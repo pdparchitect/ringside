@@ -1,0 +1,58 @@
+{
+  "backgroundColor" : "#000000",
+  "category" : "games",
+  "color" : "#16324f",
+  "controls" : {
+    "buttons" : [
+      {
+        "key" : "space",
+        "label" : "Boost"
+      },
+      {
+        "key" : "r",
+        "label" : "Reset"
+      },
+      {
+        "key" : "c",
+        "label" : "View"
+      },
+      {
+        "key" : "q",
+        "label" : "Roll left"
+      },
+      {
+        "key" : "e",
+        "label" : "Roll right"
+      }
+    ],
+    "menu" : "escape",
+    "pads" : [
+      {
+        "down" : "down",
+        "left" : "left",
+        "right" : "right",
+        "stick" : true,
+        "up" : "up"
+      }
+    ]
+  },
+  "display" : "fullscreen",
+  "entry" : "index.html",
+  "layout" : "adaptive",
+  "orientation" : "landscape",
+  "runs" : "device",
+  "runtime" : "html",
+  "summary" : "A rally on an ice moon, with Saturn in the sky. Weak gravity, long jumps, and geysers to fly through.",
+  "symbol" : "car.side.front.open",
+  "theme" : "dark",
+  "title" : "Ringside",
+  "version" : 1,
+  "web" : true,
+  "window" : {
+    "height" : 900,
+    "minHeight" : 400,
+    "minWidth" : 640,
+    "rememberFrame" : true,
+    "width" : 1440
+  }
+}
