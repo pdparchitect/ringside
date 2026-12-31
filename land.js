@@ -1,7 +1,7 @@
 // The ice: heights read by both the driving and the drawing, and its shader.
 import * as T from "./lib/three.module.min.js";
 import { gz } from "./car.js";
-import { SUN, SAT } from "./env.js";
+import { SUN, SAT, picture } from "./env.js";
 import { mid, now } from "./stages.js";
 export { mid };
 import { LAMPS, LK, uniforms as nightU } from "./night.js";
@@ -71,7 +71,7 @@ void main(){if(max(abs(P.x-hole.x),abs(P.z-hole.y))<hole.z)discard;float n=nearK
  O=vec4(c,1.);}`;
 export async function loadLand() {
   const dt = (d, m, f, ty, lin) => { const t = new T.DataTexture(d, m.X, m.Z, f, ty); t.minFilter = t.magFilter = lin ? T.LinearFilter : T.NearestFilter; if (lin) { t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; t.anisotropy = 4; } t.unpackAlignment = 1; t.needsUpdate = true; return t; };
-  const L = new T.TextureLoader(), im = (u) => L.loadAsync("data/" + u).then((t) => { t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; return t; }); const [ice, iceN, snowN] = await Promise.all([im("ice.jpg"), im("ice_n.jpg"), im("snow_n.jpg")]); const U = (v) => ({ value: v });
+  const L = new T.TextureLoader(), im = (u) => picture("data/" + u).then((t) => { t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; return t; }); const [ice, iceN, snowN] = await Promise.all([im("ice.jpg"), im("ice_n.jpg"), im("snow_n.jpg")]); const U = (v) => ({ value: v });
   const un = land.uniforms = { nH: U(null), nA: U(null), nB: U(null), fH: U(null), fA: U(null), fB: U(null), nDim: U(new T.Vector2()), fDim: U(new T.Vector2()), nBox: U(new T.Vector4()), fBox: U(new T.Vector4()), wayT: U(null), wayE: U(new T.Vector2()), sun: U(SUN), sat: U(SAT.clone()), eye: U(new T.Vector3()), time: U(0), tIce: U(ice), tIceN: U(iceN), tSnowN: U(snowN), shMap: U(null), shMat: U(new T.Matrix4()), shOn: U(0), lampP: U([new T.Vector4(), new T.Vector4()]), lampD: U(new T.Vector3(0, 0, 1)), lampK: U(1), jet: U(new T.Vector3()), jetK: U(0), dawn: U(new T.Vector2(-1e5, 60)), ...nightU() };
   const defines = land.defines = { SHN: "2048." };
   

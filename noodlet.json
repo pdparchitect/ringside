@@ -1,4 +1,17 @@
 {
+  "assets" : [
+    "data/near.bin.gz",
+    "data/car.bin.gz",
+    "data/far.bin.gz",
+    "data/bank.m4a",
+    "data/ice.jpg",
+    "data/ice_n.jpg",
+    "data/snow_n.jpg",
+    "data/stars.jpg",
+    "data/car.json",
+    "data/land.json",
+    "data/bank.json"
+  ],
   "backgroundColor" : "#000000",
   "category" : "games",
   "color" : "#16324f",

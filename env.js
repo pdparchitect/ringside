@@ -10,3 +10,5 @@ export function envMap(r) {
       float s=dot(v,sat);vec3 S=vec3(1.0,.80,.55)*1.25;c=mix(c,S,smoothstep(.945,.955,s)*step(hz,v.y));c+=vec3(9.,8.6,8.)*smoothstep(.9975,.999,dot(v,sun));gl_FragColor=vec4(c,1.);}` });
   const s = new T.Scene(); s.add(new T.Mesh(new T.SphereGeometry(10, 48, 32), m)); const p = new T.PMREMGenerator(r), t = p.fromScene(s, .012, .1, 100).texture; p.dispose(); return t;
 }
+/* fetched, not given to an <img>, so a web page can use what it downloaded behind its progress bar (noodlet.json, "assets") */
+export async function picture(u) { const r = await fetch(u); if (!r.ok) throw Error(u + " " + r.status); const at = URL.createObjectURL(await r.blob()); try { return await new T.TextureLoader().loadAsync(at); } finally { URL.revokeObjectURL(at); } }

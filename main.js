@@ -1,6 +1,6 @@
 import * as T from "./lib/three.module.min.js";
 import { loadCar, mats, shared } from "./car.js";
-import { envMap, SUN } from "./env.js";
+import { envMap, SUN, picture } from "./env.js";
 import { STAGES, now, setNow } from "./stages.js";
 import { loadLand, land, rocks, gravel, height, normal, mid, sunAt } from "./land.js";
 import { sky, plumes, grains, finish } from "./sky.js";
@@ -127,7 +127,7 @@ cv.onpointerdown = () => mode === "ready" && go(); $("#card").onpointerdown = (e
 // ---------- start ----------
 const mch = new MessageChannel(), waits = []; mch.port1.onmessage = () => waits.shift()(); const rest = () => new Promise((r) => { waits.push(r); mch.port2.postMessage(0); }), LOADS = (window.__load = []); let lt = performance.now(); const step = async (n) => { LOADS.push([n, Math.round(performance.now() - lt)]); await rest(); lt = performance.now(); };
 (async () => {
-  size(); r.setClearColor(0, 1); const stars = await new T.TextureLoader().loadAsync("data/stars.jpg"); const [k] = await Promise.all([loadCar(), loadLand()]); car = k; await step("files"); scene.environment = envMap(r); await step("env"); scene.environmentIntensity = .62; scene.add(car, land.group); await step("add"); pit = cockpit(car); await step("cockpit"); rk = rocks(car.geo); rk.meshes.forEach((m) => scene.add(m)); await step("rocks"); grv = gravel(); scene.add(grv); await step("gravel"); dome = sky(stars); scene.add(dome);
+  size(); r.setClearColor(0, 1); const stars = await picture("data/stars.jpg"); const [k] = await Promise.all([loadCar(), loadLand()]); car = k; await step("files"); scene.environment = envMap(r); await step("env"); scene.environmentIntensity = .62; scene.add(car, land.group); await step("add"); pit = cockpit(car); await step("cockpit"); rk = rocks(car.geo); rk.meshes.forEach((m) => scene.add(m)); await step("rocks"); grv = gravel(); scene.add(grv); await step("gravel"); dome = sky(stars); scene.add(dome);
   plume = plumes([[0, 0, 0, 1]]); scene.add(plume);
   await step("plumes"); dust = grains(G, 9000); scene.add(dust); await step("grains"); marks = tracks(); nl = nightLamps(land, rk); for (const o of [plume, dust]) for (const k of ["night", "nK", "nL", "nR", "nX", "nU", "nD", "nMap", "nMat"]) o.material.uniforms[k] = land.uniforms[k]; poles(); await step("marks"); for (const s of [-1, 1]) { const f = flame(); f.rotation.x = Math.PI / 2; f.position.set(s * .29, .80, -2.12); car.body.add(f); flames.push(f); } spill.position.set(0, 1.25, 2.9); tailL.position.set(0, 1.35, -4.2); car.body.add(spill, tailL);
   lampsOn = 0; try { if (window.noodle) { for (const k of [0, 1]) bests[k] = (await noodle.storage.get(STAGES[k].best)) || 0; nz = (await noodle.storage.get("fault")) || 0; const q = await noodle.storage.get("calm"); stage = (await noodle.storage.get("stage")) ? 1 : 0; calm = q == null ? matchMedia("(prefers-reduced-motion:reduce)").matches : !!q; } } catch {} await setStage(stage); $("#sub").textContent = HOW(); await step("stage"); c.place(now.s.start); for (let i = 0; i < 300; i++) c.step(1 / 150, inp); setView(0); land.uniforms.dawn.value.set(along(c.p) + NIGHT, 46); draw.s = 0; eyes = .55; pit.lamps.low.to = 0; await step("place");
